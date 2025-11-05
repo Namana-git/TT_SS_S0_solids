@@ -100,8 +100,13 @@ module solve_generalized_eigenvalue_problem
                         ham%A(c1,c2) = ham%A(c1,c2)+ ham%xi_d_tttt(I_s,J_s,M_s,N_s,iQ_r,iQ_l) + ham%xi_d_tttt(I_s,J_s,N_s,M_s,iQ_r,imQ_l) &
                                       -ham%xi_d_in_tttt(I_s,J_s,M_s,N_s,iQ_r,iQ_l) - ham%xi_d_in_tttt(I_s,J_s,N_s,M_s,iQ_r,imQ_l) &
                                        -((cmplx(exciton_sys%eigenvalues_t(I_s,iQ_r) + exciton_sys%eigenvalues_t(J_s,imQ_r),0.0))*(ham%lambda_tttt(I_s,J_s,M_s,N_s,iQ_r,iQ_l) + ham%lambda_tttt(I_s,J_s,N_s,M_s,iQ_r,imQ_l)))
+<<<<<<< HEAD
                         print*,c1,c2,ham%O(c1,c2)
                         print*,c1,c2,ham%A(c1,c2),(exciton_sys%eigenvalues_t(I_s,iQ_r) + exciton_sys%eigenvalues_t(J_s,imQ_r))
+=======
+                        !print*,c1,c2,ham%O(c1,c2)
+                        !print*,c1,c2,ham%A(c1,c2),(exciton_sys%eigenvalues_t(I_s,iQ_r) + exciton_sys%eigenvalues_t(J_s,imQ_r))
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
                         
                   end do
                end do
@@ -175,7 +180,11 @@ module solve_generalized_eigenvalue_problem
   !end do
   !end do
       
+<<<<<<< HEAD
     z = 64 !debugging stattemen
+=======
+    z = 1024 !debugging stattemen
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
    ilow = 1
    iup = z
    abstol = 0.00000001
@@ -192,6 +201,7 @@ module solve_generalized_eigenvalue_problem
     
    call zheevx('V','I','U',z,ham%O,z,ellow,elup,ilow,iup, &
                           abstol,nfound,evals_t,evecs_r,z,work,8*z,rwork,iwork,ifail,info)
+<<<<<<< HEAD
 
    c =0
    allocate(ham%c(ham%l,z))
@@ -200,6 +210,18 @@ module solve_generalized_eigenvalue_problem
       print*, evals_t(r)*13.6056980659
       if(r .ge. 55) then
          c= c+1
+=======
+   print*, "ifail overlap",ifail
+   print*, "info overlap",info
+   c =0
+   allocate(ham%c(1024,200))
+   ham%c = cmplx(0.0,0.0)
+   do r=1,z !500
+      !print*, evals_t(r)*13.6056980659,r
+      if(r .ge. 825) then
+         c= c+1
+         print*, "eigenvalue", evals_t(r),r,c
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
          ham%c(:,c) = evecs_r(:,r)/sqrt(evals_t(r))
       end if 
    end do 
@@ -211,6 +233,7 @@ module solve_generalized_eigenvalue_problem
    deallocate(rwork)
    deallocate(ifail)
 
+<<<<<<< HEAD
    z = 10
    iup = z
    allocate(Hortho1(z,z))
@@ -225,6 +248,22 @@ module solve_generalized_eigenvalue_problem
          print*,v1,v2,Hortho1(v1,v2)
       end do
    end do
+=======
+   z = 200
+   iup = z
+   allocate(Hortho1(z,z))
+   Hortho1 = cmplx(0.0,0.0)
+   !do v1 = 1,200
+   !   do v2 = 1,200
+   !      do c1 = 1,1024
+   !         do c2 = 1,1024
+   !         Hortho1(v1,v2) = Hortho1(v1,v2) +conjg(ham%c(c1,v1))*(ham%c(c2,v2))*ham%A(c1,c2)
+   !         end do
+   !      end do
+   !      print*,v1,v2,Hortho1(v1,v2)
+   !   end do
+   !end do
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
    allocate(Hortho(z,z))
    Hortho = cmplx(0.0,0.0)
    Hortho = matmul(conjg(transpose(ham%c(:,1:z))),matmul(ham%A,ham%c(:,1:z)))
@@ -233,7 +272,12 @@ module solve_generalized_eigenvalue_problem
          print*,v1,v2,Hortho(v1,v2)!Hortho1(v1,v2)
       end do
    end do
+<<<<<<< HEAD
    !z = 10
+=======
+!   !z = 10
+   z =200
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
    iup = z
    allocate(evals_t(z))
    allocate(evecs_r(z,z)) !500
@@ -244,15 +288,25 @@ module solve_generalized_eigenvalue_problem
    call zheevx('V','I','U',z,Hortho,z,ellow,elup,ilow,iup, &
                           abstol,nfound,evals_t,evecs_r,z,work,8*z,rwork,iwork,ifail,info)
    
+<<<<<<< HEAD
 
+=======
+!
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
    do r=1,z
       print*,  evals_t(r)*13.6056980659
    end do
    
 !
+<<<<<<< HEAD
  !
     
             
+=======
+ 
+  
+          
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
    end subroutine solve_eigenvalue_overlap
 
    subroutine solve_eigenvalue_H

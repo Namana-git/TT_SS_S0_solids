@@ -47,7 +47,11 @@ module kpoints
 
     subroutine read_kpoints()
     ! read kpoint sfrom eigenvectors.h5 file
+<<<<<<< HEAD
     character(len=15), parameter :: filename = "eigenvectors.h5"
+=======
+    character(len=17), parameter :: filename = "eigenvectors_1.h5"
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
     character(len=26), parameter :: dsetname1 = "/exciton_header/kpoints/nk"
     character(len=28), parameter :: dsetname2 = "/exciton_header/kpoints/kpts"
     integer(hid_t) :: file_id
@@ -173,4 +177,8 @@ module kpoints
 
 
 
+<<<<<<< HEAD
 end module kpoints
+=======
+end module kpoints
+>>>>>>> 30194e4 (fixed bug in hh part of xi)

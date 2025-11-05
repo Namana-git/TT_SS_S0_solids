@@ -167,7 +167,11 @@ contains
        
          c1 = 0 
          c2 = 0
+<<<<<<< HEAD
         ! open(UNIT=10, FILE="lambda.dat", STATUS="REPLACE")
+=======
+       ! open(UNIT=10, FILE="lambda.dat", STATUS="REPLACE")
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
          do iQ_r = 1,sys%nQ
           do iQ_l = 1,sys%nQ
             do M = 1,sys%neb
@@ -193,9 +197,15 @@ contains
                     !ham%xi_d_in_ssss(I,J,M,N) = xi_ee2_ssss + xi_hh2_ssss  - xi_in_ehd2_ssss - xi_out_ehd2_ssss
                     !ham%xi_x_in_ssss(I,J,M,N) = xi_in_ehx2_ssss + xi_out_ehx2_ssss
                      !print*,"hello8"
+<<<<<<< HEAD
                     ham%xi_d_tttt(I,J,M,N,iQ_r,iQ_l) = xi_ee1_tttt + xi_hh1_tttt  - xi_in_ehd1_tttt - xi_out_ehd1_tttt
                     !ham%xi_x_tttt(I,J,M,N) = xi_in_ehx1_tttt + xi_out_ehx1_tttt
                     ham%xi_d_in_tttt(I,J,M,N,iQ_r,iQ_l) = xi_ee2_tttt + xi_hh2_tttt  - xi_in_ehd2_tttt - xi_out_ehd2_tttt
+=======
+                    ham%xi_d_tttt(I,J,M,N,iQ_r,iQ_l) =  xi_ee1_tttt   - xi_in_ehd1_tttt - xi_out_ehd1_tttt +  xi_hh1_tttt 
+                    !ham%xi_x_tttt(I,J,M,N) = xi_in_ehx1_tttt + xi_out_ehx1_tttt
+                    ham%xi_d_in_tttt(I,J,M,N,iQ_r,iQ_l) =   xi_ee2_tttt +  - xi_in_ehd2_tttt - xi_out_ehd2_tttt  + xi_hh2_tttt
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
                     !print*,ham%xi_d_in_tttt(I,J,M,N,iQ_r,iQ_l),ham%xi_d_in_tttt(I,J,M,N,iQ_r,iQ_l)
                     !ham%xi_x_in_tttt(I,J,M,N) = xi_in_ehx2_tttt + xi_out_ehx2_tttt
                      !print*,"hello8"

@@ -459,7 +459,11 @@ module compute_lambda_and_xi
 
                                 AIT_cv_k_Qr = exciton_sys%eigenvectors_t(1,v,c,ik,Iex,iQ_r)
                                 AJT_cpvp_kp_mQr = exciton_sys%eigenvectors_t(1,vp,cp,ikp,Jex,imQr)
+<<<<<<< HEAD
                                  AMT_calpha_k_Ql = exciton_sys%eigenvectors_t(1,c,alpha,ik,Mex,iQ_l)
+=======
+                                 AMT_calpha_k_Ql = exciton_sys%eigenvectors_t(1,alpha,c,ik,Mex,iQ_l)
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
                                  ANT_cpbeta_kp_mQl = exciton_sys%eigenvectors_t(1,beta,cp,ikp,Nex,imQl)
                                
                                 sum1 = sum1 + conjg(AMT_calpha_k_Ql)*conjg(ANT_cpbeta_kp_mQl)*bsemat_hh(beta,vp,v,alpha,ip,ipp,iQ)*AIT_cv_k_Qr*AJT_cpvp_kp_mQr
@@ -545,7 +549,11 @@ module compute_lambda_and_xi
 
                                 AIT_cv_k_Qr = exciton_sys%eigenvectors_t(1,v,c,ik,Iex,iQ_r)
                                 AJT_cpvp_kp_mQr = exciton_sys%eigenvectors_t(1,vp,cp,ikp,Jex,imQr)
+<<<<<<< HEAD
                                  AMT_cbeta_k_Ql = exciton_sys%eigenvectors_t(1,c,beta,ik,Mex,iQ_l)
+=======
+                                 AMT_cbeta_k_Ql = exciton_sys%eigenvectors_t(1,beta,c,ik,Mex,iQ_l)
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
                                  ANT_cpalpha_kp_mQl = exciton_sys%eigenvectors_t(1,alpha,cp,ikp,Nex,imQl)
 
                                 sum2 = sum2 + conjg(AMT_cbeta_k_Ql)*conjg(ANT_cpalpha_kp_mQl)*bsemat_hh(beta,vp,v,alpha,ip,ipp,iQ)*AIT_cv_k_Qr*AJT_cpvp_kp_mQr

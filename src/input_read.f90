@@ -11,7 +11,11 @@ module input_read
     !reads the no of valence and conduction states from "bsemat.h5"
 
     
+<<<<<<< HEAD
     character(len=9), parameter :: filename = "bsemat.h5"
+=======
+    character(len=11), parameter :: filename = "bsemat_1.h5"
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
     character(len=21), parameter :: dsetname_1 = "/bse_header/bands/nvb"
     character(len=21), parameter :: dsetname_2 = "/bse_header/bands/ncb"
     character(len=25), parameter :: dsetname_3 = "/mf_header/crystal/celvol"
@@ -315,6 +319,7 @@ module input_read
     double precision, allocatable :: bse_fac_imat1(:,:)
     allocate(bse_fac_imat1(sys%nk,sys%nk))
     bse_fac_imat1 = 0.0d0
+<<<<<<< HEAD
     bse_fac_imat1(1,1) = -7.442716730913625E-002 
     bse_fac_imat1(2,2) = -7.442716730913625E-002 
     bse_fac_imat1(3,3) = -7.442716730913625E-002 
@@ -331,6 +336,24 @@ module input_read
     bse_fac_imat1(4,2) = -2.724756351195282E-003 
     bse_fac_imat1(3,4) = -9.298078369431334E-003 
     bse_fac_imat1(4,3) = -9.298078369431334E-003 
+=======
+       bse_fac_imat1(1,1) = -7.390470152847495E-002
+    bse_fac_imat1(2,2) =  -7.390470152847495E-002
+    bse_fac_imat1(3,3) =  -7.390470152847495E-002 
+    bse_fac_imat1(4,4) =   -7.390470152847495E-002 
+    bse_fac_imat1(1,2) =   -9.163407898414050E-003
+    bse_fac_imat1(2,1) =   -9.163407898414050E-003
+    bse_fac_imat1(1,3) =   -2.685282572996568E-003
+    bse_fac_imat1(3,1) =   -2.685282572996568E-003
+    bse_fac_imat1(1,4) = -9.163407901560491E-003
+    bse_fac_imat1(4,1) = -9.163407901560491E-003
+    bse_fac_imat1(2,3) =    -9.163407898414050E-003 
+    bse_fac_imat1(3,2) =    -9.163407898414050E-003 
+    bse_fac_imat1(2,4) =  -2.685282572996568E-003 
+    bse_fac_imat1(4,2) = -2.685282572996568E-003 
+    bse_fac_imat1(3,4) = -9.163407898414050E-003 
+    bse_fac_imat1(4,3) = -9.163407898414050E-003 
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
   
     allocate(data1_dims(7))
     allocate(data1_out(2,sys%nv,sys%nv,sys%nc,sys%nc,sys%nk,sys%nk))
@@ -408,6 +431,7 @@ module input_read
     integer(hsize_t), DIMENSION(:), allocatable :: data1_dims
     double precision, allocatable :: bse_fac_imat1(:,:)
     allocate(bse_fac_imat1(sys%nk,sys%nk))
+<<<<<<< HEAD
     bse_fac_imat1 = 0.0d0
     bse_fac_imat1(1,1) = -7.442716730913625E-002 
     bse_fac_imat1(2,2) = -7.442716730913625E-002 
@@ -425,6 +449,26 @@ module input_read
     bse_fac_imat1(4,2) = -2.724756351195282E-003 
     bse_fac_imat1(3,4) = -9.298078369431334E-003 
     bse_fac_imat1(4,3) = -9.298078369431334E-003 
+=======
+    bse_fac_imat1 = 0.0d0   
+    
+    bse_fac_imat1(1,1) = -7.390470152847495E-002
+    bse_fac_imat1(2,2) =  -7.390470152847495E-002
+    bse_fac_imat1(3,3) =  -7.390470152847495E-002 
+    bse_fac_imat1(4,4) =   -7.390470152847495E-002 
+    bse_fac_imat1(1,2) =   -9.163407898414050E-003
+    bse_fac_imat1(2,1) =   -9.163407898414050E-003
+    bse_fac_imat1(1,3) =   -2.685282572996568E-003
+    bse_fac_imat1(3,1) =   -2.685282572996568E-003
+    bse_fac_imat1(1,4) = -9.163407901560491E-003
+    bse_fac_imat1(4,1) = -9.163407901560491E-003
+    bse_fac_imat1(2,3) =    -9.163407898414050E-003 
+    bse_fac_imat1(3,2) =    -9.163407898414050E-003 
+    bse_fac_imat1(2,4) =  -2.685282572996568E-003 
+    bse_fac_imat1(4,2) = -2.685282572996568E-003 
+    bse_fac_imat1(3,4) = -9.163407898414050E-003 
+    bse_fac_imat1(4,3) = -9.163407898414050E-003 
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
   
     allocate(data1_dims(7))
     data1_dims(1) = 2
@@ -503,6 +547,7 @@ module input_read
     double precision, allocatable :: bse_fac_imat1(:,:)
     allocate(bse_fac_imat1(sys%nk,sys%nk))
     bse_fac_imat1 = 0.0d0
+<<<<<<< HEAD
     bse_fac_imat1(1,1) = -7.442716730913625E-002 
     bse_fac_imat1(2,2) = -7.442716730913625E-002 
     bse_fac_imat1(3,3) = -7.442716730913625E-002 
@@ -519,6 +564,24 @@ module input_read
     bse_fac_imat1(4,2) = -2.724756351195282E-003 
     bse_fac_imat1(3,4) = -9.298078369431334E-003 
     bse_fac_imat1(4,3) = -9.298078369431334E-003 
+=======
+    bse_fac_imat1(1,1) = -7.390470152847495E-002
+    bse_fac_imat1(2,2) =  -7.390470152847495E-002
+    bse_fac_imat1(3,3) =  -7.390470152847495E-002 
+    bse_fac_imat1(4,4) =   -7.390470152847495E-002 
+    bse_fac_imat1(1,2) =   -9.163407898414050E-003
+    bse_fac_imat1(2,1) =   -9.163407898414050E-003
+    bse_fac_imat1(1,3) =   -2.685282572996568E-003
+    bse_fac_imat1(3,1) =   -2.685282572996568E-003
+    bse_fac_imat1(1,4) = -9.163407901560491E-003
+    bse_fac_imat1(4,1) = -9.163407901560491E-003
+    bse_fac_imat1(2,3) =    -9.163407898414050E-003 
+    bse_fac_imat1(3,2) =    -9.163407898414050E-003 
+    bse_fac_imat1(2,4) =  -2.685282572996568E-003 
+    bse_fac_imat1(4,2) = -2.685282572996568E-003 
+    bse_fac_imat1(3,4) = -9.163407898414050E-003 
+    bse_fac_imat1(4,3) = -9.163407898414050E-003 
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
     allocate(data1_out(2,sys%nv,sys%nv,sys%nv,sys%nv,sys%nk,sys%nk))
     allocate(data1_dims(7))
     data1_dims(1) = 2

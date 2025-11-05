@@ -16,6 +16,7 @@ program mol_shiva
     integer :: index 
     integer :: error
     sys%nQ = 4
+<<<<<<< HEAD
     sys%nc = 1
     sys%nv = 1
     sys%neb = 4*1*1
@@ -25,6 +26,16 @@ program mol_shiva
    
     call read_triplet_exciton_eigenvectors()
 
+=======
+    sys%nc = 2
+    sys%nv = 2
+    sys%neb = 16
+    call read_kpoints()
+    call read_Qpoints()
+    call read_triplet_exciton_eigenvalues()
+    call read_triplet_exciton_eigenvectors()
+  
+>>>>>>> 30194e4 (fixed bug in hh part of xi)
     !sys%nv = 2  !debug statement
     call read_input()
     print*,sys%vol,sys%nc,sys%nv

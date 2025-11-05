@@ -1,0 +1,6 @@
+src/*.o
+src/*.mod
+src/a.out
+*.mod
+*.o
+a.out
